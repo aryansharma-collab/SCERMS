@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-[#0B0F1A] text-gray-200 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+
+  /* Native date/time input fixes for dark theme */
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.6);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* ── Cards ─────────────────────────────────────── */
+  .card {
+    @apply bg-[#111827] border border-gray-800 rounded-lg;
+  }
+
+  .card-interactive {
+    @apply card transition-all duration-200 
+           hover:border-gray-700 hover:bg-[#151d2e];
+  }
+
+  /* ── Buttons ───────────────────────────────────── */
+  .btn-primary {
+    @apply bg-indigo-600 text-white font-medium
+           px-4 py-2 rounded-md text-sm
+           hover:bg-indigo-500
+           active:bg-indigo-700
+           disabled:opacity-40 disabled:cursor-not-allowed
+           transition-colors duration-150;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-gray-300 font-medium
+           px-4 py-2 rounded-md text-sm
+           border border-gray-700
+           hover:bg-gray-800 hover:text-white hover:border-gray-600
+           disabled:opacity-40 disabled:cursor-not-allowed
+           transition-colors duration-150;
+  }
+
+  .btn-danger {
+    @apply bg-red-600/90 text-white font-medium
+           px-4 py-2 rounded-md text-sm
+           hover:bg-red-500
+           disabled:opacity-40 disabled:cursor-not-allowed
+           transition-colors duration-150;
+  }
+
+  .btn-success {
+    @apply bg-emerald-600/90 text-white font-medium
+           px-4 py-2 rounded-md text-sm
+           hover:bg-emerald-500
+           disabled:opacity-40 disabled:cursor-not-allowed
+           transition-colors duration-150;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-gray-400 font-medium
+           px-3 py-1.5 rounded-md text-sm
+           hover:bg-gray-800 hover:text-gray-200
+           transition-colors duration-150;
+  }
+
+  /* ── Inputs ────────────────────────────────────── */
+  .input-field {
+    @apply w-full bg-[#0d1117] border border-gray-700 rounded-md
+           px-3 py-2 text-sm text-gray-200 placeholder-gray-500
+           focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500
+           transition-colors duration-150;
+  }
+
+  .label-text {
+    @apply block text-xs font-medium text-gray-400 mb-1 uppercase tracking-wider;
+  }
+
+  /* ── Typography ────────────────────────────────── */
+  .page-header {
+    @apply text-xl font-semibold text-white tracking-tight;
+  }
+
+  .page-subtitle {
+    @apply text-sm text-gray-500 mt-0.5;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold text-gray-500 uppercase tracking-wider;
+  }
+
+  /* ── Status Badges ─────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium uppercase tracking-wide;
+  }
+
+  .badge-draft {
+    @apply badge bg-gray-800 text-gray-400 border border-gray-700;
+  }
+  .badge-pending {
+    @apply badge bg-amber-950/50 text-amber-400 border border-amber-900/50;
+  }
+  .badge-approved {
+    @apply badge bg-emerald-950/50 text-emerald-400 border border-emerald-900/50;
+  }
+  .badge-rejected {
+    @apply badge bg-red-950/50 text-red-400 border border-red-900/50;
+  }
+
+  /* ── Filter Pills ──────────────────────────────── */
+  .pill {
+    @apply px-3 py-1 rounded-md text-xs font-medium
+           transition-colors duration-150 cursor-pointer select-none;
+  }
+
+  .pill-active {
+    @apply pill bg-indigo-600/15 text-indigo-400 border border-indigo-500/30;
+  }
+
+  .pill-inactive {
+    @apply pill text-gray-500 hover:text-gray-300 hover:bg-gray-800/60
+           border border-transparent;
+  }
+
+  /* ── Table ─────────────────────────────────────── */
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table thead {
+    @apply border-b border-gray-800;
+  }
+
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider bg-[#0d1117];
+  }
+
+  .data-table td {
+    @apply px-4 py-3 text-gray-300 border-b border-gray-800/50;
+  }
+
+  .data-table tbody tr {
+    @apply hover:bg-gray-800/30 transition-colors duration-100;
+  }
+}
